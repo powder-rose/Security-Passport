@@ -10,7 +10,7 @@ SITE_ROOT="/var/www/pasport-bezopasnosty.ru"
 
 BASE_DOMAIN="pasport-bezopasnosty.ru"
 SITE_PROTOCOL="https"
-SERVER_IP="85.198.68.145"
+SERVER_IP="${PASSPORT_SERVER_IP:-161.104.31.223}"
 
 RELEASES="${SITE_ROOT}/releases"
 RUNTIMES="${SITE_ROOT}/release-runtime"
@@ -445,14 +445,14 @@ echo "[6/7] Проверяем production..."
 
 HEALTH_RESPONSE="$(
     curl -fsS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         "https://${BASE_DOMAIN}/healthz" \
         || true
 )"
 
 HTTP_CODE="$(
     curl -sS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         -o /dev/null \
         -w "%{http_code}" \
         "https://${BASE_DOMAIN}/" \
@@ -461,21 +461,21 @@ HTTP_CODE="$(
 
 LIVE_HTML="$(
     curl -fsS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         "https://${BASE_DOMAIN}/" \
         || true
 )"
 
 API_RESPONSE="$(
     curl -fsS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         "https://${BASE_DOMAIN}/api/health" \
         || true
 )"
 
 BLOG_CODE="$(
     curl -sS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         -o /dev/null \
         -w "%{http_code}" \
         "https://${BASE_DOMAIN}/blog/" \

@@ -18,7 +18,7 @@ REGULATION_REGISTRY_FILE="${SITE_ROOT}/shared/regulations/regulations.json"
 GENERATION_HELPER="${PROJECT}/scripts/lib/release-generation.sh"
 
 BASE_DOMAIN="pasport-bezopasnosty.ru"
-SERVER_IP="85.198.68.145"
+SERVER_IP="${PASSPORT_SERVER_IP:-161.104.31.223}"
 
 KEEP_RELEASES=5
 
@@ -340,14 +340,14 @@ echo "[7/7] Проверяем production..."
 
 NGINX_RESPONSE="$(
     curl -fsS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         "https://${BASE_DOMAIN}/healthz" \
         || true
 )"
 
 FRONTEND_CODE="$(
     curl -sS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         -o /dev/null \
         -w "%{http_code}" \
         "https://${BASE_DOMAIN}/" \
@@ -356,7 +356,7 @@ FRONTEND_CODE="$(
 
 BLOG_CODE="$(
     curl -sS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         -o /dev/null \
         -w "%{http_code}" \
         "https://${BASE_DOMAIN}/blog/" \
@@ -365,7 +365,7 @@ BLOG_CODE="$(
 
 API_RESPONSE="$(
     curl -fsS \
-        --resolve "${BASE_DOMAIN}:443:${SERVER_IP}" \
+        --resolve "${BASE_DOMAIN}:443:127.0.0.1" \
         "https://${BASE_DOMAIN}/api/health" \
         || true
 )"
